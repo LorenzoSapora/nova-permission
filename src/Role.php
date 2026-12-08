@@ -43,7 +43,10 @@ class Role extends Resource
 
     public static function getModel()
     {
-        return app(PermissionRegistrar::class)->getRoleClass();
+        // spatie/laravel-permission v6 returns a class name here; v5 returned an instance.
+        $class = app(PermissionRegistrar::class)->getRoleClass();
+
+        return is_string($class) ? app($class) : $class;
     }
 
     /**

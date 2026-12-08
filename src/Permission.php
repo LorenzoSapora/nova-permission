@@ -43,7 +43,10 @@ class Permission extends Resource
 
     public static function getModel()
     {
-        return app(PermissionRegistrar::class)->getPermissionClass();
+        // spatie/laravel-permission v6 returns a class name here; v5 returned an instance.
+        $class = app(PermissionRegistrar::class)->getPermissionClass();
+
+        return is_string($class) ? app($class) : $class;
     }
 
     /**
